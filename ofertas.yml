@@ -1,0 +1,19 @@
+name: Atualizar ofertas
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 atualizar_ofertas.py
+      - run: |
+          git diff --quiet ofertas.js && exit 0
+          git config user.name "crown-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git commit -m "Atualizar ofertas da ERSE" ofertas.js
+          git push
